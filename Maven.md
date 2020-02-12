@@ -24,3 +24,16 @@ Run `mvn -v` to check.
     </build>
 ```
 Here I am setting release version to 1.8, but you can set it to whatever you want starting from 1.6.
+
+## How to add dependencies to the Maven project?
+I recommend you to use [mvnrepository.com](https://mvnrepository.com/) to generate code for adding dependency you need.
+
+**Example** (Google JSON-simple library):
+```xml
+<!-- https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple -->
+<dependency>
+    <groupId>com.googlecode.json-simple</groupId>
+    <artifactId>json-simple</artifactId>
+    <version>1.1.1</version>
+</dependency>
+```
