@@ -35,5 +35,5 @@ Add newely created swap file into fstab file, so that swap space partition avail
 ```bash
 vi /etc/fstab
 
-   __/swapfile  swap  swap  defaults  0 0__
+   /swapfile  swap  swap  defaults  0 0
 ```
