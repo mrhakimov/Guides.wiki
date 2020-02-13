@@ -34,4 +34,6 @@ sudo swapon /swapfile
 Add newely created swap file into fstab file, so that swap space partition available even after the reboot.
 ```bash
 vi /etc/fstab
+
+   /swapfile  swap  swap  defaults  0 0
 ```
