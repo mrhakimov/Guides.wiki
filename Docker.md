@@ -1,36 +1,48 @@
 ### 1. Docker run command
 
-```docker run nginx```
+```
+docker run nginx
+```
 
 Если нет image-а на локальном сервере, он скачается из dockerhub-а. Но скачивается это все только один раз и при последующих вызовах будет переиспользован тот же image.
 
-```docker run --name webapp nginx:1.14-alpine```
+```
+docker run --name webapp nginx:1.14-alpine
+```
 
 Выше пример того, как можно задать имя контейнеру.
 
 ### 2. Docker ps command
 
-```docker ps```
+```
+docker ps
+```
 
 Показывает все запущенные контейнеры и некоторую информацию по ним (имя, команду запуска, время создания, статус).
 
 Docker присваивает каждому запущенному контейнеру имя и id.
 
-```docker ps -a```
+```
+docker ps -a
+```
 
 Список всех контейнеров - остановленных ранее или запущенных.
 
 ### 3. Docker stop command
 
 Чтобы остановить запущенный контейнер, надо использовать команду ps, чтобы узнать имя контейнера и остановить следующей командой:
-```docker stop container_name_generated_by_docker```
+```
+docker stop container_name_generated_by_docker
+```
 
 Теперь можно по команде docker ps -a увидеть, что поменялся статус для этого контейнера.
 
 ### 4. Docker rm command
 
 Чтобы удалить permanently какой-нибудь контейнер, используйте команду:
-```docker rm container_name_generated_by_docker```
+```
+docker rm container_name_generated_by_docker
+```
 
 Теперь если посмотреть на результат команды docker ps -a, то такого контейнера там не будет.
 
@@ -38,30 +50,42 @@ Docker присваивает каждому запущенному контей
 
 Но что, если мы хотим удалить скачанный image?
 Для начала давайте посмотрим какие вообще image-ы у нас скачаны. Для этого используем команду:
-```docker images```
+```
+docker images
+```
 
 Чтобы удалить image, надо остановить и удалить все контейнеры этого image и воспользоваться командой:
-```docker rmi image_name - for example, nginx```
+```
+docker rmi image_name - for example, nginx
+```
 
 ### 6. Docker pull command
 
 Если мы не хотим запустить image, но просто скачать, то надо использовать команду:
-```docker pull image_name```
+```
+docker pull image_name
+```
 
 Если запустить, например, контейнер на image ubuntu, то он запустится, но сразу же остановится, потому каждый контейнер остается запущенным до того времени, пока в нем есть запущенные процессы.
 Когда мы запускаем контейнер ubuntu, в нем по умолчанию нет запущенных процессов, поэтому он сразу останавливается.
 
 С командой docker run мы можем передать процесс, например:
-```docker run ubuntu sleep 5```
+```
+docker run ubuntu sleep 5
+```
 
 Когда контейнер запустится, он запустит процесс sleep 5, и когда этот процесс завершится, контейнер остановится.
 
 Тут мы передаем какой-то процесс еще не запущенному контейнеру, а что, если мы хотим запустить какой-то процесс в уже запущенном контейнере? Для этого надо использовать команду:
-```docker exec container_name_generated_by_docker process - for example, cat /etc/hosts```
+```
+docker exec container_name_generated_by_docker process - for example, cat /etc/hosts
+```
 
 Когда мы запускаем контейнер командой docker run image_name, он как бы захватывает консоль и выводит там логи, и мы не можем выполнять другие команды - это так называемый attached mode.
 Можно запускать контейнеры в detached mode, то есть in the background. Для этого пропишем аргумент -d:
-```docker run -d image_name```
+```
+docker run -d image_name
+```
 
 Чтобы вернуться обратно к attached mode, надо прописать команду `docker attach container_name_generated_by_docker` or `docker attach few_first_characters_of_container_id`
 
@@ -96,13 +120,17 @@ Hello and welcome Muhammadjon!
 
 Но есть еще одна проблема - не отображается prompt (Welcome! Please enter your name: ). Для того, чтобы и это работало, надо добавить флаг -t. Таким образом следующая команда решит наши проблемы:
 
-```docker run -it myapp```
+```
+docker run -it myapp
+```
 
 Есть docker host, в котором условно хранятся все контейнеры. У него есть IP-адрес. Так же IP-адрес задается каждому контейнеру. Как сделать так, чтобы пользователи извне могли получить доступ к моему приложению? Для этого надо связать какой-нибудь порт docker host-а с портом контейнера.
 
 Например,
 
-```docker run -p 80:5000 myapp```
+```
+docker run -p 80:5000 myapp
+```
 
 Теперь по порту 80 docker host-а мы будем стучаться на самом деле к порту 5000 нашего контейнера. Ну и понятно, что можно связать один порт docker host-а не более, чем с одним портом контейнера.
 
@@ -110,21 +138,29 @@ Hello and welcome Muhammadjon!
 
 Все данные, которые будут созданы во время жизни контейнера (они хранятся в /var/lib/myapp) будут удалены permanently после остановки и удаления контейнера. Но а что, если мы хотим сохранить эти данные (permanent data хранится в /opt/datadir)? Можно записать эти данные непосредственно в docker host. Для этого надо использовать следующую команду:
 
-```docker run -v /opt/datadir:/var/lib/myapp myapp```
+```
+docker run -v /opt/datadir:/var/lib/myapp myapp
+```
 
 Чтобы получить более подробную информацию о контейнере можно использовать команду
 
-```docker inspect container_name_generated_by_docker```
+```
+docker inspect container_name_generated_by_docker
+```
 
 Команда inspect вернет данные в формате JSON.
 
 Чтобы посмотреть на логи контейнера можно использовать команду
 
-```docker logs container_name_generated_by_docker```
+```
+docker logs container_name_generated_by_docker
+```
 
 Есть приложение, в котором мы хотим сделать поддержку различных цветов фона => мы можем каждый раз менять код и пересобирать все, а можем в качестве цвета фона указать environmental variable, например, в Python:
 
-```color = os.environ.get('APP_COLOR')```
+```
+color = os.environ.get('APP_COLOR')
+```
 
 Теперь мы можем создать несколько контейнеров с нашим приложением, но с различными фонами:
 
@@ -136,4 +172,6 @@ docker run -e APP_COLOR=green myapp
 
 Чтобы понять, какие вообще environmental variables у нас есть, можно посмотреть на секцию Config->Env следующей команды:
 
-```docker inspect myapp```
+```
+docker inspect myapp
+```
