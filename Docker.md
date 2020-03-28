@@ -425,4 +425,170 @@ docker run -v /data/mysql:/var/lib/mysql mysql
 docker run --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 ```
 
-За все эти операции ответсвены Storage drivers, который выбирается исходя из операционной системы.
+За все эти операции ответсвенен Storage driver, который выбирается исходя из операционной системы.
+
+### Docker compose command
+
+```
+docker run myapp
+docker run mongodb
+docker run redis:alpine
+docker run ansible
+```
+
+Пример того же, только в виде docker-compose.yml:
+
+```yml
+services:
+    web:
+        image: "myapp"
+    database:
+        image: "mongodb"
+    messaging:
+        image: "redis:alpine"
+    orchestration:
+        image: "ansible"
+
+docker-compose up
+```
+
+Предположим, что у нас есть приложение, которое состоит из 5 компонент:
+voting_app, in-memory DB, worker, db, result-app
+
+А также предположим, что image-ы для этих компонент у нас есть и скачаны. Рассмотрим последовательность команд, которые мы сделали бы:
+
+```
+docker run -d --name=redis redis
+docker run -d --name=db postgres:9.4
+docker run -d --name=vote -p 5000:80 voting-app
+docker run -d --name=result -p 5001:80
+docker run -d --name=worker worker
+```
+
+Это все хорошо, но есть одно "но". Это не работает. Почему? Потому что мы никак не указали какой именно redis-контейнер должен использовать vote, например.
+
+Для того, чтобы разрешить эту проблему используем links:
+
+```
+docker run -d --name=redis redis
+docker run -d --name=db --link db:db postgres:9.4
+docker run -d --name=vote -p 5000:80 --link redis:redis voting-app
+                                            ^     ^-- host name
+                                            |-- container name
+docker run -d --name=result -p 5001:80
+docker run -d --name=worker --link db:db --link redis:redis worker
+```
+
+Так же стоит учитывать, что использование --link в последней команде deprecated, и может быть вырублено в последующих версиях docker-а.
+
+По таким командам очень удобно построить docker-compose.yml:
+
+```yml
+redis:
+    image: redis
+db:
+    image: postgres:9.4
+vote:
+    image: voting-app
+    ports:
+        - 5000:80
+    links:
+        - redis
+result:
+    image: result-app
+    ports:
+        - 5001:80
+    links:
+        - db
+worker:
+    image: worker
+    links:
+        - redis
+        - db
+```
+
+Так как не все контейнеры будут сбилжены, то можно вместо image: name указать build: source_code_path.
+
+На данный момент есть 3 версии docker-compose-а.
+
+**Первая версия:**
+
+```yml
+redis:
+    image: redis
+db:
+    image: postgres:9.4
+vote:
+    image: voting-app
+    ports:
+        - 5000:80
+    links:
+        - redis
+```
+
+В первой версии есть ряд ограничений, например, нельзя явно указать network для контейнера (по умолчанию будет выбран bridge). Так же нельзя указать порядок запуска контейнеров.
+
+**Вторая версия:**
+
+```yml
+version: '2'
+services:
+    redis:
+        image: redis
+    db:
+        image: postgres:9.4
+    vote:
+        image: voting-app
+        ports:
+            - 5000:80
+        depends_on:
+            - redis
+```
+
+Во второй версии создается один новый network типа bridge и все контейнеры прикрепляются к нему и способны communicate друг с другом через их service name-ы. Поэтому links не нужны во второй версии. Так же появилась инструкция depends_on, которая позволяет установить startup order, то есть порядок запуска контейнеров.
+
+Так же во второй версии есть поддержка нескольких network-ов.
+
+```yml
+version: '2'
+services:
+    redis:
+        image: redis
+
+        networks:
+            - back-end
+    db:
+        image: postgres:9.4
+
+        networks:
+            - back-end
+    vote:
+        image: voting-app
+        ports:
+            - 5000:80
+        depends_on:
+            - redis
+
+        networks:
+            - front-end
+            - back-end
+
+networks:
+    front-end
+    back-end
+```
+
+**Третья версия:**
+
+```yml
+version: '3'
+services:
+    redis:
+        image: redis
+    db:
+        image: postgres:9.4
+    vote:
+        image: voting-app
+        ports:
+            - 5000:80
+```
