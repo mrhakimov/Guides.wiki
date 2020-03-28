@@ -1,4 +1,4 @@
-1. Docker run command
+### 1. Docker run command
 
 ```docker run nginx```
 
@@ -8,7 +8,7 @@
 
 Выше пример того, как можно задать имя контейнеру.
 
-2. Docker ps command
+### 2. Docker ps command
 
 ```docker ps```
 
@@ -20,21 +20,21 @@ Docker присваивает каждому запущенному контей
 
 Список всех контейнеров - остановленных ранее или запущенных.
 
-3. Docker stop command
+### 3. Docker stop command
 
 Чтобы остановить запущенный контейнер, надо использовать команду ps, чтобы узнать имя контейнера и остановить следующей командой:
 ```docker stop container_name_generated_by_docker```
 
 Теперь можно по команде docker ps -a увидеть, что поменялся статус для этого контейнера.
 
-4. Docker rm command
+### 4. Docker rm command
 
 Чтобы удалить permanently какой-нибудь контейнер, используйте команду:
 ```docker rm container_name_generated_by_docker```
 
 Теперь если посмотреть на результат команды docker ps -a, то такого контейнера там не будет.
 
-5. Docker images command
+### 5. Docker images command
 
 Но что, если мы хотим удалить скачанный image?
 Для начала давайте посмотрим какие вообще image-ы у нас скачаны. Для этого используем команду:
@@ -43,7 +43,7 @@ Docker присваивает каждому запущенному контей
 Чтобы удалить image, надо остановить и удалить все контейнеры этого image и воспользоваться командой:
 ```docker rmi image_name - for example, nginx```
 
-6. Docker pull command
+### 6. Docker pull command
 
 Если мы не хотим запустить image, но просто скачать, то надо использовать команду:
 ```docker pull image_name```
@@ -71,22 +71,28 @@ Docker присваивает каждому запущенному контей
 
 Предположим, у нас есть следующее приложение:
 
-```./app.sh
+```
+./app.sh
 Welcome! Please enter your name: Muhammadjon
 
-Hello and welcome Muhammadjon!```
+Hello and welcome Muhammadjon!
+```
 
 Если мы запустим контейнер с нашим приложением, то оно выведет:
 
-```Hello and welcome !```
+```
+Hello and welcome !
+```
 
 Почему так происходит? Потому что терминал захвачен docker-ом. Чтобы дать нашему контейнеру возможность ввода, надо добавить флаг -i:
 
-```docker run -i myapp
+```
+docker run -i myapp
 
 Muhammadjon
 
-Hello and welcome Muhammadjon!```
+Hello and welcome Muhammadjon!
+```
 
 Но есть еще одна проблема - не отображается prompt (Welcome! Please enter your name: ). Для того, чтобы и это работало, надо добавить флаг -t. Таким образом следующая команда решит наши проблемы:
 
@@ -122,9 +128,11 @@ Hello and welcome Muhammadjon!```
 
 Теперь мы можем создать несколько контейнеров с нашим приложением, но с различными фонами:
 
-```docker run -e APP_COLOR=blue myapp
+```
+docker run -e APP_COLOR=blue myapp
 docker run -e APP_COLOR=pink myapp
-docker run -e APP_COLOR=green myapp```
+docker run -e APP_COLOR=green myapp
+```
 
 Чтобы понять, какие вообще environmental variables у нас есть, можно посмотреть на секцию Config->Env следующей команды:
 
