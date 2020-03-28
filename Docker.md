@@ -195,7 +195,7 @@ ENTRYPOINT FLASK_APP=/opt/source-code/app.py flask run
 
 Dockerfile состоит из команд вида INSTRUCTION ARGUMENTS. Конкретно в нашем примере FROM, RUN, COPY, ENTRYPOINT - это инструкции, а все, что идет после них - аргументы.
 
-Еще одно важное замечание: каждый image должен быть based на другом image.
+**Еще одно важное замечание:** каждый image должен быть based на другом image.
 
 ```
 docker build Dockerfile -t username_at_dockerhub/myapp
@@ -318,7 +318,7 @@ docker run ubuntu-sleeper
 docker run ubuntu-sleeper sleep 5
 ```
 
-Сначала подставится ENTRYPOINT, потом CMD. Но важно запомнить, что в таком случае надо записывать команды только в JSON-ary формате.
+Сначала подставится ENTRYPOINT, потом CMD. **Но важно запомнить**, что в таком случае надо записывать команды только в JSON-ary формате.
 
 Если мы запустим команду с параметром 10,
 
@@ -340,7 +340,7 @@ docker run ubuntu-sleeper 10
 
 Это то, что нам нужно!
 
-Еще одно важное замечание - если нам нужно override ENTRYPOINT, то можно сделать примерно вот так:
+**Еще одно важное замечание**: если нам нужно override ENTRYPOINT, то можно сделать примерно вот так:
 
 ```
 docker run --entrypoint sleep2.0 ubuntu-sleeper 10
