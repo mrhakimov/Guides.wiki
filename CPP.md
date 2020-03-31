@@ -255,3 +255,7 @@ void deep_copy(Test & src, Test & dest) {
     memcpy(dest.ptr, src.ptr); // Copy by value
 }
 ```
+
+Look at this image to understand the difference more clearly:
+
+![Example](https://github.com/MrHakimov/Guides/blob/master/shallow_vs_deep_copy.jpg)
