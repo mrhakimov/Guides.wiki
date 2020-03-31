@@ -42,7 +42,7 @@ For hash table
 
 ### 3. Inheritance in C++
 
-Single inheritance:
+**Single inheritance:**
 
 * public
 
@@ -98,5 +98,160 @@ class privateDerived: private base
 	// x is private
 	// y is private
 	// z is not accessible from privateDerived
+}
+```
+So, let's look what happens:
+
+```c++
+public inheritance:     public -> public, protected -> protected
+protected inheritance:  public -> protected, protected -> protected
+private inheritance:    public -> private, protected -> private
+```
+
+**Multiple inheritance**
+
+_**Input:**_
+
+```c++
+#include<iostream> 
+using namespace std; 
+  
+class A 
+{ 
+public: 
+  A()  { cout << "A's constructor called" << endl; } 
+}; 
+  
+class B 
+{ 
+public: 
+  B()  { cout << "B's constructor called" << endl; } 
+}; 
+  
+class C: public B, public A  // Note the order 
+{ 
+public: 
+  C()  { cout << "C's constructor called" << endl; } 
+}; 
+  
+int main() 
+{ 
+    C c; 
+    return 0; 
+}
+```
+
+_**Output**_
+```
+B's constructor called
+A's constructor called
+C's constructor called
+```
+_**Input:**_
+
+```c++
+#include<iostream> 
+using namespace std; 
+class Person { 
+   // Data members of person  
+public: 
+    Person(int x)  { cout << "Person::Person(int ) called" << endl;   } 
+}; 
+  
+class Faculty : public Person { 
+   // data members of Faculty 
+public: 
+    Faculty(int x):Person(x)   { 
+       cout<<"Faculty::Faculty(int ) called"<< endl; 
+    } 
+}; 
+  
+class Student : public Person { 
+   // data members of Student 
+public: 
+    Student(int x):Person(x) { 
+        cout<<"Student::Student(int ) called"<< endl; 
+    } 
+}; 
+  
+class TA : public Faculty, public Student  { 
+public: 
+    TA(int x):Student(x), Faculty(x)   { 
+        cout<<"TA::TA(int ) called"<< endl; 
+    } 
+}; 
+  
+int main()  { 
+    TA ta1(30); 
+}
+```
+_**Output:**_
+
+```
+Person::Person(int ) called
+Faculty::Faculty(int ) called
+Person::Person(int ) called
+Student::Student(int ) called
+TA::TA(int ) called
+```
+
+In the above program, constructor of ‘Person’ is called two times. Destructor of ‘Person’ will also be called two times when object ‘ta1’ is destructed. So object ‘ta1’ has two copies of all members of ‘Person’, this causes ambiguities. The solution to this problem is ‘virtual’ keyword. We make the classes ‘Faculty’ and ‘Student’ as virtual base classes to avoid two copies of ‘Person’ in ‘TA’ class. For example, consider the following program.
+
+_**Input:**_
+```c++
+#include<iostream> 
+using namespace std; 
+class Person { 
+public: 
+    Person(int x)  { cout << "Person::Person(int ) called" << endl;   } 
+    Person()     { cout << "Person::Person() called" << endl;   } 
+}; 
+  
+class Faculty : virtual public Person { 
+public: 
+    Faculty(int x):Person(x)   { 
+       cout<<"Faculty::Faculty(int ) called"<< endl; 
+    } 
+}; 
+  
+class Student : virtual public Person { 
+public: 
+    Student(int x):Person(x) { 
+        cout<<"Student::Student(int ) called"<< endl; 
+    } 
+}; 
+  
+class TA : public Faculty, public Student  { 
+public: 
+    TA(int x):Student(x), Faculty(x)   { 
+        cout<<"TA::TA(int ) called"<< endl; 
+    } 
+}; 
+  
+int main()  { 
+    TA ta1(30); 
+}
+```
+
+_**Output:**_
+```
+Person::Person() called
+Faculty::Faculty(int ) called
+Student::Student(int ) called
+TA::TA(int ) called
+```
+
+### 4. Shallow vs deep copy
+
+```c++
+struct Test {
+    char * ptr;
+};
+void shallow_copy(Test & src, Test & dest) {
+    dest.ptr = src.ptr; // Copy by reference
+}
+void deep_copy(Test & src, Test & dest) {
+    dest.ptr = malloc(strlen(src.ptr) + 1);
+    memcpy(dest.ptr, src.ptr); // Copy by value
 }
 ```
