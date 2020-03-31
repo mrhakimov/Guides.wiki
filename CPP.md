@@ -41,7 +41,11 @@ For hash table
         * _double-hashing_ (using another hash-function as a step)).
 
 ### 3. Inheritance in C++
-    * Single inheritance:
-        * public
-        * private
-        * protected
+
+Single inheritance:
+
+* public
+
+* private
+
+* protected
