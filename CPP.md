@@ -1,4 +1,4 @@
-### 1. Implement a method that prints the last K lines of an input file using C++.
+## 1. Implement a method that prints the last K lines of an input file using C++.
 
 ```c++
 string L[K];
@@ -25,7 +25,7 @@ for (int i = 0; i < count; ++i) {
 
 **Idea:** Let's define an array of size K and store in it the last K lines at any iteration while reading a given file line by line. We can do that by making this array cyclic. This means that when we read the K+1'th line we will store it at index 0, because line stored at this index is K+1'th last element. And so on...
 
-### 2. Hash tables
+## 2. Hash tables
 
 If the number of elements, which we are going to store is small, then it's better to use std::map, which is implemented on search trees, because log(N), where N is small, is negligible.
 
@@ -40,7 +40,7 @@ For hash table
         * _quadratic_ - the same as linear, but we are going to the next cell adding squares as steps (+1, +4, +9, ...)
         * _double-hashing_ (using another hash-function as a step)).
 
-### 3. Inheritance in C++
+## 3. Inheritance in C++
 
 **Single inheritance:**
 
@@ -241,7 +241,7 @@ Student::Student(int ) called
 TA::TA(int ) called
 ```
 
-### 4. Shallow vs deep copy
+## 4. Shallow vs deep copy
 
 ```c++
 struct Test {
@@ -260,7 +260,7 @@ Look at this image to understand the difference more clearly:
 
 ![Example](https://github.com/MrHakimov/Guides/blob/master/shallow_vs_deep_copy.jpg)
 
-### 5. Virtual functions
+## 5. Virtual functions
 
 A virtual function depends on a “vtable” or “Virtual Table”. If any function of a class is declared
 as virtual, a v-table is constructed which stores addresses of the virtual functions of this class.
@@ -306,7 +306,7 @@ In the above example, circumference is a virtual function in shape class, so it 
 resolved at compile time with static binding, while virtual function calls are resolved at run
 time with dynamic binding.
 
-### 6. queue, deque, priority_queue
+## 6. queue, deque, priority_queue
 
 **Queue**
 
@@ -368,3 +368,168 @@ int main() {
 0 1 2 3 4 5 6 7 8 9 
 8 9 6 7 4 5 2 3 0 1
 ```
+
+## 7. vector::reserve
+
+**Request a change in capacity**
+
+Requests that the vector capacity be at least enough to contain n elements.
+
+If n is greater than the current vector capacity, the function causes the container to reallocate its storage increasing its capacity to n (or greater).
+
+In all other cases, the function call does not cause a reallocation and the vector capacity is not affected.
+
+This function has no effect on the vector size and cannot alter its elements.
+
+### 8. std::remove, std::remove_if
+
+Removes all elements satisfying specific criteria (== value for std::remove, predicate is true for std::remove_if) from the range [first, last) and returns a past-the-end iterator for the new end of the range.
+
+_**Input:**_
+```c++
+#include <algorithm>
+#include <string>
+#include <iostream>
+#include <cctype>
+ 
+int main()
+{
+    std::string str1 = "Text with some   spaces";
+    str1.erase(std::remove(str1.begin(), str1.end(), ' '),
+               str1.end());
+    std::cout << str1 << '\n';
+ 
+    std::string str2 = "Text\n with\tsome \t  whitespaces\n\n";
+    str2.erase(std::remove_if(str2.begin(), 
+                              str2.end(),
+                              [](unsigned char x){return std::isspace(x);}),
+               str2.end());
+    std::cout << str2 << '\n';
+}
+```
+_**Output:**_
+```
+Textwithsomespaces
+Textwithsomewhitespaces
+```
+
+## 9. std::isspace, std::isalpha, std::isdigit
+
+Very convenient methods to know.
+
+## 10. What is the significance of the keyword “volatile”?
+
+Volatile informs the compiler that the value of the variable can change from the outside,
+without any update done by the code.
+Declaring a simple volatile variable:
+```c++
+volatile int x;
+int volatile x;
+```
+Declaring a pointer variable for a volatile memory (only the pointer address is volatile):
+```c++
+volatile int * x;
+int volatile * x;
+```
+
+Declaring a volatile pointer variable for a non-volatile memory (only memory contained is
+volatile):
+```c++
+int * volatile x;
+```
+
+Declaring a volatile variable pointer for a volatile memory (both pointer address and memory contained are volatile):
+```c++
+volatile int * volatile x;
+int volatile * volatile x;
+```
+
+Volatile variables are not optimized, but this can actually be useful. Imagine this function:
+```c++
+int opt = 1;
+void Fn(void) {
+    start:
+        if (opt == 1) goto start;
+        else break;
+}
+```
+
+At first glance, our code appears to loop infinitely. The compiler will try to optimize it to:
+```c++
+int opt = 1;
+void Fn(void) {
+    start:
+        if (true) goto start;
+}
+```
+
+This becomes an infinite loop. However, an external program might write ‘0’ to the location
+of variable opt. Volatile variables are also useful when multi-threaded programs have global
+variables and any thread can modify these shared variables. Of course, we don’t want optimization on them.
+
+## 11. Name hiding
+
+In a member function definition, the declaration of a local name hides the declaration of a member of the class with the same name. The declaration of a member in a derived class hides the declaration of a member of a base class of the same name.
+
+```c++
+#include <iostream>
+#include <typeinfo>
+using namespace std;
+
+namespace A {
+  char x;
+};
+
+namespace B {
+  using namespace A;
+  int x;
+};
+
+int main() {
+  cout << typeid(B::x).name() << endl;
+}
+```
+
+_**Output:**_
+```
+int
+```
+
+Let's look to another example:
+
+```c++
+class FirstClass {
+public:
+    virtual void MethodA (int);
+    virtual void MethodA (int, int);
+};
+void FirstClass::MethodA (int i) {
+    std::cout << "ONE!!\n";
+}
+void FirstClass::MethodA (int i, int j) {
+    std::cout << "TWO!!\n";
+}
+
+class SecondClass : public FirstClass {
+public:
+    void MethodA (int);
+};
+void SecondClass::MethodA (int i) {
+    std::cout << "THREE!!\n";
+}
+
+void main () {
+    SecondClass a;
+    a.MethodA (1);
+    a.MethodA (1, 1);
+}
+```
+
+However, the second call won’t work, since the two-parameter MethodA is not visible. That
+is name hiding. It hides even virtual functions.
+
+## 12. Overloading vs overriding
+
+Overloading - many functions with the same name at one namespace.
+
+Overriding - for example, inheriting and rewriting inherited function.
