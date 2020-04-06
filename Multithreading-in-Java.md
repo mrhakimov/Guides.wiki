@@ -154,3 +154,70 @@ boolean isAlive() // Вернет false, если состояние поток�
 * priority
     * MIN_PRIORITY, NORM_PRIORITY, MAX_PRIORITY - Java-машина ничего не гарантирует, так как приоритет в разных машинах рассматривается по-разному.
 * daemon - Когда завершает свою работу Java-машина? Когда завершили свою работу потоки без установленного флажка daemon. Например, сборщик мусора - поток-демон, а Main запускается в самом обычном потоке. Если у потока-демона есть операции, которые нужно довести до конца, он создает самый обычный поток.
+
+#### Взаимодействие потоков
+Создание потока - конструктор
+
+Запуск потока - start()
+
+Ожидание окончания потока - join(time)
+
+Прерывание потока - interrupt()
+
+#### Ожидание окончания потока
+```java
+thread.join()
+thread.join(millis)
+thread.join(millis, nanos)
+```
+Все методы кидают InterruptedException
+
+#### Прерывание потока
+```java
+thread.interrupt()
+thread.isInterrupted()
+Thread.interrupted() // Проверит и сбросит флаг прерывания
+```
+Все методы кидают InterruptedException
+
+#### Дополнительные методы
+```java
+Thread.sleep(time)
+Thread.yield() // Позволяет выполниться другим потокам
+Thread.currentThread()
+```
+
+Любой объект в Java может служить блокировкой. Снятие блокировки происходит автоматически.
+
+```java
+synchronized (o) { // Получение блокировки
+…
+} // Снятие блокировки
+```
+
+Метод экземпляра может быть объявлен синхронизованным.
+```java
+public synchronized int getValue() { … }
+```
+Это эквивалентно:
+```java
+public int getValue() {
+    synchronized (this) { … }
+}
+```
+
+Метод класса может быть объявлен синхронизованным.
+```java
+class Example {
+    public static synchronized int getValue() { … }
+}
+```
+
+Это эквивалентно:
+```java
+class Example {
+    public static int getValue() {
+        synchronized (Example.class) { … }
+    }
+}
+```
