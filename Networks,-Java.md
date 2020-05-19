@@ -27,7 +27,7 @@
 
 * Устанавливает TCP-соединение
     * По IP-адресу и номеру порта
-    * Двесторонний поток байт
+    * Двусторонний поток байтов
 * Отсылает запрос
     * Заголовки
     * Тело запроса
@@ -47,7 +47,9 @@
 ### Как доставить пакет по IP-адресу?
 * Прямого соединения нет
 * Адресов много
-* Отправить шлюзу по-умолчанию
+
+Надо:
+* Отправить шлюзу по-умолчанию -- шлюз по умолчанию -- сетевой шлюз, на который пакет отправляется в том случае, если маршрут к сети назначения пакета не известен. В сетях TCP/IP роль шлюза, как правило, выполняет маршрутизатор, соединяющий одну сеть с другой для их взаимодействия. A default gateway is the node in a computer network using the internet protocol suite that serves as the forwarding host (router) to other networks when no other route specification matches the destination IP address of a packet. A gateway is a network node that serves as an access point to another network, often involving not only a change of addressing, but also a different networking technology.
 * Рекурсивно
 
 ### Настоящие шлюзы
