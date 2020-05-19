@@ -70,9 +70,17 @@
 ### Базируется на физическом уровне
 * Электромагнитые сигналы
 
-## Получение IP-адресов средствами Java
+### TCP
+Это двусторонний канал с "гарантией" доставки.
 
-### Есть класс InetAddress
+### User Datagram Protocol (UDP)
+Это односторонний канал без гарантии доставки.
+
+## Получение IP-адресов средствами Java (java.net)
+InetAddress -> Inet4Address (IPv4) и Inet6Address (IPv6)
+
+The Internet Stream Protocol (ST) is a family of experimental protocols. The protocol uses the version number 5 in the version field of the Internet Protocol header, but was never known as IPv5. The successor to IPv4 was thus named IPv6 to eliminate any possible confusion about the actual protocol in use.
+
 * `InetAddress getByName(string)` – любой по доменному имени
 * `InetAddress[] getAllByName(string)` – все по доменному имени
 * `InetAddress getByAddress(byte[])` – по IP‑адресу
@@ -83,6 +91,29 @@
 * `byte[] getAddress()` – получение IP‑адреса
 * `String getHostAddress()` – получение IP‑адреса в текстовой форме
 * `isReachable(timeout)` – проверка достижимости - замечательный метод, но в реальной жизни никогда не работает.
+
+Example 1:
+```java
+InetAddress ia = InetAddress.getByName("46.21.29.40");  
+System.out.println(ia.getHostName());
+```
+
+Output:
+```
+46.21.29.40
+```
+
+Example 2:
+```java
+InetAddress ia = InetAddress.getByName(null);  
+System.out.println(ia);
+```
+
+Output:
+```
+localhost/127.0.0.1
+```
+
 
 ### Класс InetSocketAddress
 * `InetSocketAddress(inetAddress, port)` – по адресу и порту
