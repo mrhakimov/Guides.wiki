@@ -90,7 +90,7 @@ The Internet Stream Protocol (ST) is a family of experimental protocols. The pro
 * `String getCanonicalHostName()` – полное доменное имя
 * `byte[] getAddress()` – получение IP‑адреса
 * `String getHostAddress()` – получение IP‑адреса в текстовой форме
-* `isReachable(timeout)` – проверка достижимости - замечательный метод, но в реальной жизни никогда не работает.
+* `isReachable(timeout)` – проверка достижимости - замечательный метод, но в реальной жизни никогда не работает (вроде как работает, если JVM запущена под root-ом).
 
 Example 1:
 ```java
@@ -114,6 +114,18 @@ Output:
 localhost/127.0.0.1
 ```
 
+Example 3:
+```java
+byte[] ipAddr = new byte[] { 127, 0, 0, 1 };  
+InetAddress addr = InetAddress.getByAddress("Localhost",ipAddr);  
+System.out.println(Arrays.toString(addr.getAddress()));
+```
+
+Output:
+```
+[127,0,0,1]
+```
+
 
 ### Класс InetSocketAddress
 * `InetSocketAddress(inetAddress, port)` – по адресу и порту
@@ -132,13 +144,15 @@ localhost/127.0.0.1
 * `Socket(inetAddress, port)` – по интернет‑адресу
 * `Socket(host, port)` – по доменному имени
 * `Socket(inetAddress, port, inetAddress, port)` – по заданному локальному адресу и порту
-* `Socket()` – без установления соединения
-    * `connect(socketAddress, timeout?)` – установить соединение
+* `Socket()` – без установления соединения, такой конструктор нужен для того, чтобы сначала настроить соединение, а потом установить его с помощью метода connect.
+
+Методы:
+* `connect(socketAddress, timeout?)` – установить соединение, timeout? - устанавливаем время, в течение которого мы готовы ждать, пока установится соединение, иначе сообщается, что соединение установить не удалось.
 
 Потоки
 * `getInputStream()` и `getOutputStream()`
-* `shutdownInput()` и `shutdownOutput()`
-* `isInputShutdown()` и `isOutputShutdown()`
+* `shutdownInput()` и `shutdownOutput()` - для чего нужны эти методы, если есть inputStream.close() и outputStream.close()? Оказывается, при вызове close() закрывается целиком соединение (сокет). Это сделано для того, чтобы можно было передавать inputStream или outputStream какой-то сторонней библиотеке, которая ничего не знает о сети, но которая целиком считает/запишет данные, освободит ресурсы и закроет stream => соединение. Таким образом, вам не надо думать, что когда-то надо бы закрыть соединение, то есть мы передаем управление сокетом целиком, а не отдельно stream-ом.
+* `isInputShutdown()` и `isOutputShutdown()` -- могут кидать исключения.
 
 Получение информации
 * `getInetAddress()` – интернет адрес
