@@ -200,3 +200,9 @@ namesNAddresses = zip names addresses -- zips into tuples
 
 Using `let` in GHC we can define functions. Another thing that we can do is to create `main` function and we will be able to compile and run our program.
 
+```hs
+main = do
+	putStrLn "What's your name?"
+	name <- getLine
+	putStrLn ("Hello, " ++ name)
+```
