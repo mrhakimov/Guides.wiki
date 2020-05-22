@@ -50,8 +50,6 @@ negNumEx = 5 + (-4) -- it's necessar to put brackets if it's an unary operator
 
 num9 = 9 :: Int
 sqrtOf9 = sqrt (fromIntegral num9) -- 3.0
-
-roundVal = round 7.5 -- 8
 ```
 `fromIntegral :: (Integral a, Num b) => a -> b` - takes Int (which is an instance of Integral) and "makes" it a Num.
 
@@ -76,3 +74,13 @@ So, `sqrt` expects a `Floating` type, and `Floating` inherit from `Fractional`, 
 ```hs
 sin, cos, tan, sinh, cosh, tanh, asin, acos, atan, asinh, acosh, atanh
 ```
+
+```hs
+roundVal = round 7.5 -- 8
+
+trueAndFalse = True && False
+trueOrFalse = True || False
+notTrue = not(True)
+```
+
+### Lists
