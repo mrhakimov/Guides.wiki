@@ -1,3 +1,4 @@
+### GHCI
 `:l fileName (without .hs)` - to start working with specified file
 
 `:r` - compile?
@@ -295,3 +296,70 @@ fourPlus3 = adds3 4
 
 threePlusList = map adds3 [1,2,3,4,5]
 ```
+
+### Lambdas
+Lamdas are just a way to create a functions that don't have a name.
+```hs
+dblTo10 = map (\x -> x * 2) [1..10] -- \x - is what would be received
+```
+
+### Conditionals
+```hs
+< > <= >= == /=
+/= - inequality
+
+&& || not
+```
+
+```hs
+doubleEvenNumber y =
+	if (mod y 2 /= 0)
+		then y
+		else y * 2 -- else should be everytime if you are using if
+
+getClass :: Int -> String
+getClass n = case n of
+	5 -> "Go to Kindergarten"
+	6 -> "Go to Elementary School"
+	_ -> "Go away"
+```
+
+If-else-if
+```hs
+test y =
+	if (mod y 2 /= 0)
+		then y
+		else
+			if (mod y 4 == 0)
+				then y * 4
+				else y * 2
+```
+
+### Modules
+Example of creating module (**MyModule.hs**):
+```hs
+module MyModule (doubleNumber, tripleNumber) where
+	doubleNumber x = x * 2
+	tripleNumber x = x * 3
+```
+
+In the file where you want to use this created module type:
+```hs
+import MyModule
+```
+
+### Enumerated types
+```hs
+data BaseballPlayer = Pitcher
+					| Catcher
+					| Infielder
+					| Outfield
+					deriving Show
+
+barryBonds :: BaseballPlayer -> Bool
+barryBonds Outfield = True
+
+barryInOF = print(barryBonds Outfield)
+```
+
+### Custom data types
