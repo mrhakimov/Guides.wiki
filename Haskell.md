@@ -84,3 +84,91 @@ notTrue = not(True)
 ```
 
 ### Lists
+```hs
+primeNumbers = [3, 5, 7, 11]
+
+morePrimes = primeNumbers ++ [13, 17, 19, 23, 29] -- ++ - joining two lists
+
+favNums = 2 : 7 : 21 : 66 : [] -- kind of append
+
+multList = [[3, 5, 7], [11, 13, 17]]
+
+morePrimes2 = 2 : morePrimes
+
+lenPrime = length morePrimes2 -- 10
+
+revPrime = reverse morePrimes2
+
+isListEmpty = null morePrimes2
+
+secondPrime = morePrimes2 !! 1 -- taking by index
+
+firstPrime = head morePrimes2
+
+lastPrime = last morePrimes2
+
+primeInit = init morePrimes2 -- all elements except last
+
+first3Primes = take 3 morePrimes2 -- first n elements
+
+removedPrimes = drop 3 morePrimes2 -- last n elements
+
+is7InList = 7 `elem` morePrimes2
+
+maxPrime = maximum morePrimes2
+
+minPrime = minimum morePrimes2
+
+newList = [2, 3, 5]
+
+prodPrimes2 = product newList
+
+zeroToTen = [0..10]
+
+evenList = [2, 4..20] -- the difference of 2 first values defines reminder in arithmetic progression
+
+revEvenList = [20, 18..2]
+
+letterList = ['A', 'C'..'Z']
+
+infinPow10 = [10, 20..]
+
+many2s = take 10 (repeat 2)
+
+many3s = replicate 10 3
+
+cycleList = take 10 (cycle [1, 2, 3, 4, 5])
+
+listTimes2 = [x * 2 | x <- [1..10], x * 3 <= 18]
+
+divisBy9N13 = [x | x <- [1..500], mod x 13 == 0, mod x 9 == 0]
+
+sortedList = sort [3, 1, 2]
+
+sumOfLists = zipWith (+) [1,2,3,4,5] [6,7,8,9,10] -- [7,9,11,13,15]
+sumOfLists1 = zipWith (+) [1,2,3,4] [6,7,8,9,10] -- [7,9,11,13]
+sumOfLists2 = zipWith (+) [1,2,3,4,5] [6,7,8,9] -- [7,9,11,13]
+
+listBiggetThen5 = filter (< 12) $ filter (> 5) morePrimes2
+
+evensUpTo20 = takeWhile (<= 20) [2,4..]
+
+multOfList = foldl (*) 1 [2,3,4,5] -- левая свертка, третий аргумент - начальное значение
+-- foldr - правая свертка
+
+pow3List = [3^n | n <- [1..10]]
+pow3List1 = [3**n | n <- [1..10]]
+
+{-
+typically for integers
+(^) :: (Num a, Integral b) => a -> b -> a
+
+typically for rationals
+(^^) :: (Fractional a, Integral b) => a -> b -> a
+
+typically for floating-point numbers
+(**) :: Floating a => a -> a -> a
+-}
+
+multTable = [[x * y | y <- [1..10]] | x <- [1..10]]
+```
