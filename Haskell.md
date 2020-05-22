@@ -1,3 +1,5 @@
+Link to the online-book: http://learnyouahaskell.com/chapters
+
 ### GHCI
 `:l fileName (without .hs)` - to start working with specified file
 
