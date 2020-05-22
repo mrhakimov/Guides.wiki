@@ -206,3 +206,92 @@ main = do
 	name <- getLine
 	putStrLn ("Hello, " ++ name)
 ```
+
+The name of the functions can't start with an uppercase letter.
+
+```hs
+-- funcName param1 param1 = operations (returned value)
+
+addMe :: Int -> Int -> Int
+addMe x y = x + y
+
+sumMe x y = x + y -- we didn't declared the type => we can add floats also, for example
+
+addTuples :: (Int, Int) -> (Int, Int) -> (Int, Int)
+addTuples (x1, y1) (x2, y2) = (x1 + x2, y1 + y2)
+
+whatAge :: Int -> String
+whatAge 16 = "You can drive"
+whatAge 18 = "You can vote"
+whatAge 21 = "You're an adult"
+whatAge _ = "Nothing important" -- it's better to put _ if you don't use the "variable" name
+
+factorial 0 = 1
+factorial n = n * factorial (n - 1)
+
+prodFact n = product [1..n]
+
+isOdd :: Int -> Bool
+isOdd n
+	| mod n 2 == 0 = False
+	| otherwise = True
+
+isEven n = mod n 2 == 0
+
+whatGrade :: Int -> String
+whatGrade age
+	| (age >= 5) && (age <= 6) = "Kindergarten"
+	| (age > 6) && (age <= 10) = "Elementary School"
+	| (age > 10) && (age <= 14) = "Middle School"
+	| (age > 14) && (age <= 18) = "High School"
+	| otherwise = "Go to college"
+
+batAvgRating :: Double -> Double -> String
+batAvgRating hits atBats
+	| avg1 <= 0.2 = "Terrible Batting Average"
+	| avg2 <= 0.25 = "Average Player"
+	| avg1 <= 0.28 = "You're doing pretty good"
+	| otherwise = "You're a Superstar"
+	where
+		avg1 = hits / atBats
+		avg2 = hits / atBats
+
+getListItems :: [Int] -> String
+getListItems [] = "Your list is empty"
+getListItems (x : []) = "Your list starts with " ++ show x
+getListItems (x : y : []) = "Your list contains " ++ show x ++ " and " ++ show y
+getListItems (x : xs) = "The 1st item is " ++ show x ++ " and the rest are " ++ show xs
+
+getFirstItem :: String -> String
+getFirstItem [] = "Empty String"
+getFirstItem all@(x : xs) = "The first letter in " ++ all ++ " is " ++ [x] -- `all` can be replaced with any other name, [x] - shows without quotes
+
+times4 :: Int -> Int
+times4 x = x * 4
+
+listTimes4 = map times4 [1, 2, 3]
+
+multBy4 :: [Int] -> [Int]
+multBy4 [] = []
+multBy4 (x : xs) = times4 x : multBy4 xs
+
+areStringsEq :: [Char] -> [Char] -> Bool
+areStringsEq [] [] = True
+areStringsEq (x : xs) (y : ys) = x == y && areStringsEq xs ys
+areStringsEq _ _ = False
+
+doMult :: (Int -> Int) -> Int
+doMult func = func 3
+
+num3Times4 = doMult times4
+
+getAddFunc :: Int -> (Int -> Int) -- we can not write this line also, and it would work
+getAddFunc x y = x + y
+
+adds3 = getAddFunc 3
+
+fourPlus3 = adds3 4
+
+
+threePlusList = map adds3 [1,2,3,4,5]
+```
