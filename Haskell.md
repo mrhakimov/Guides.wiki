@@ -2,6 +2,12 @@
 
 `:r` - compile?
 
+`:q` - leave GHCI
+
+`ghc --make fileName` - compiles the program
+
+`./fileName` - runs the program
+
 `-- comment` - one line comment in Haskell
 
 `{- blablabla -}` - multiline comment in Haskell
@@ -57,6 +63,7 @@ If you type `:t sqrt` in GHCI, you'll get something like this:
 ```hs
 sqrt :: Floating a => a -> a
 ```
+The name of this is **type declaration**.
 
 So, `sqrt` expects a `Floating` type, and `Floating` inherit from `Fractional`, which inherits from `Num`, so you can safely pass to `sqrt` the result of `fromIntegral`
 
@@ -143,7 +150,7 @@ listTimes2 = [x * 2 | x <- [1..10], x * 3 <= 18]
 
 divisBy9N13 = [x | x <- [1..500], mod x 13 == 0, mod x 9 == 0]
 
-sortedList = sort [3, 1, 2]
+sortedList = sort [3, 1, 2] -- requires import Data.List
 
 sumOfLists = zipWith (+) [1,2,3,4,5] [6,7,8,9,10] -- [7,9,11,13,15]
 sumOfLists1 = zipWith (+) [1,2,3,4] [6,7,8,9,10] -- [7,9,11,13]
@@ -172,3 +179,24 @@ typically for floating-point numbers
 
 multTable = [[x * y | y <- [1..10]] | x <- [1..10]]
 ```
+
+### Tuples
+```hs
+randTuple = (1, "Random Tuple")
+
+bobSmith = ("Bob Smith", 52)
+
+bobsName = fst bobSmith
+
+bobsAge = snd bobSmith
+
+names = ["Bob", "Mary", "Tom"]
+addresses = ["123 Main", "234 North", "345 South"]
+
+namesNAddresses = zip names addresses -- zips into tuples
+```
+
+### Functions
+
+Using `let` in GHC we can define functions. Another thing that we can do is to create `main` function and we will be able to compile and run our program.
+
