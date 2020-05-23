@@ -595,3 +595,6 @@ myMap = Map.fromList dict
 ```
 
 More information [here](https://hackage.haskell.org/package/containers-0.4.0.0/docs/Data-Map.html).
+
+### For lab
+[Functional Parsing](https://www.youtube.com/watch?v=dDtZLm7HIJs)
