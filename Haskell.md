@@ -600,3 +600,5 @@ More information [here](https://hackage.haskell.org/package/containers-0.4.0.0/d
 [Functional Parsing](https://www.youtube.com/watch?v=dDtZLm7HIJs)
 
 [JSON parser in Haskell](https://www.youtube.com/watch?v=N9RUqGYuGfw)
+
+[Playlist with parsing videos in Haskell](https://www.youtube.com/watch?v=9AllRc64pVE&list=PL_xuff3BkASMOzBr0hKVKLuSnU4UIinKx)
