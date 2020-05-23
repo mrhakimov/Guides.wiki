@@ -598,3 +598,5 @@ More information [here](https://hackage.haskell.org/package/containers-0.4.0.0/d
 
 ### For lab
 [Functional Parsing](https://www.youtube.com/watch?v=dDtZLm7HIJs)
+
+[JSON parser in Haskell](https://www.youtube.com/watch?v=N9RUqGYuGfw)
