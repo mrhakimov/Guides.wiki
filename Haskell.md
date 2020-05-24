@@ -602,3 +602,13 @@ More information [here](https://hackage.haskell.org/package/containers-0.4.0.0/d
 [JSON parser in Haskell](https://www.youtube.com/watch?v=N9RUqGYuGfw)
 
 [Playlist with parsing videos in Haskell](https://www.youtube.com/watch?v=9AllRc64pVE&list=PL_xuff3BkASMOzBr0hKVKLuSnU4UIinKx)
+
+[Interpreter in Haskell](https://habr.com/ru/post/335366/)
+
+[Happy Guide](https://www.haskell.org/happy/doc/happy.pdf)
+
+[Alex Guide](https://www.haskell.org/alex/doc/alex.pdf)
+
+[Happy plus Alex](https://github.com/dagit/happy-plus-alex/tree/master/src)
+
+[Alex and Happy](https://leanpub.com/alexandhappy/read)
