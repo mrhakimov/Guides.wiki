@@ -7,6 +7,8 @@ Link to the online-book: http://learnyouahaskell.com/chapters
 
 `:q` - leave GHCI
 
+`:set +s` - to track space and time used
+
 `ghc --make fileName` - compiles the program
 
 `./fileName` - runs the program
@@ -36,6 +38,7 @@ bigFloat = 3.99999999999 + 0.00000000005 -- 4.00000000004
 
 `Bool` - True or False
 `Char` - a single characters (')
+An array of `Char`'s in Haskell is equivalent to type `String`.
 `Tuple` - list made up of different data types.
 
 ```hs
