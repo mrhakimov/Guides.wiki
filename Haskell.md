@@ -96,6 +96,8 @@ trueOrFalse = True || False
 notTrue = not(True)
 ```
 
+### TMP
+
 ### Lists
 ```hs
 primeNumbers = [3, 5, 7, 11]
