@@ -178,3 +178,78 @@ func main() {
 **Note:** An interface value is equal to nil only if both its value and dynamic type are nil. In the example above, Foo() returns [nil, *os.PathError] and we compare it with [nil, nil].
 
 You can think of the interface value nil as typed, and nil without type doesn’t equal nil with type. If we convert nil to the correct type, the values are indeed equal.
+
+### type switch
+```go
+func sqlQuote(x interface{}) string {
+    switch v := x.(type) {
+    case nil:
+        return "NULL"
+    case int, uint:
+        return fmt.Sprintf("%d", v) // v has type interface{} here.
+    case bool:
+        if v {
+            return "TRUE"
+        }
+        return "FALSE"
+    case string:
+        return sqlQuoteString(v) // (not shown)
+    default:
+        panic(fmt.Sprintf("unexpected type %T: %v", v, v))
+    }
+}
+```
+
+### defer
+```go
+func b() {
+    for i := 0; i < 4; i++ {
+        defer fmt.Print(i)
+    }
+}
+
+fmt.Println(b()) // 3210
+```
+
+```go
+func c() (i int) {
+    defer func() { i++ }()
+    return 1
+}
+
+fmt.Println(c()) // 2
+```
+
+### recover
+```go
+func Parse(input string) (s *Syntax, err error) {
+    defer func() {
+        if p := recover(); p != nil {
+            err = fmt.Errorf("internal error: %v", p)
+        }
+    }()
+    // ...parser...
+}
+```
+
+```go
+func main() {
+    defer func() {
+        recover()
+        fmt.Println("Checkpoint 1")
+        panic(1)
+    }()
+    defer func() {
+        recover()
+        fmt.Println("Checkpoint 2")
+        panic(2)
+    }()
+    panic(999)
+}
+
+// Checkpoint 2
+// Checkpoint 1
+// panic: 999 [recovered]
+//     panic: 2 [recovered]
+//     panic: 1
+```
