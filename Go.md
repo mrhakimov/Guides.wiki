@@ -111,3 +111,26 @@ _**pointer receiver**_
 * If the receiver is a struct that contains a **sync.Mutex** or similar synchronizing field, the receiver must be a pointer to avoid copying.
 
 **Note:** A value receiver can reduce the amount of garbage that can be generated; if a value is passed to a value method, an on-stack copy can be used instead of allocating on the heap. (The compiler tries to be smart about avoiding this allocation, but it can't always succeed.) Don't choose a value receiver type for this reason without profiling first.
+
+### interfaces
+
+An example of private struct with public methods:
+```go
+package foobar
+
+type foo struct {}
+func (f foo) Bar() {}
+func Newfoo() foo {
+    return foo{}
+}
+
+// ...
+
+package main
+func main() {
+    f := foobar.Newfoo()
+    f.Bar()
+
+    foobar.NewFoo().Bar()
+}
+```
