@@ -96,3 +96,18 @@ ages["alice"] = 21          // panic
 var s0 map[string]bool // используется по 1 лишнему биту
 var s1 map[string]struct{} // не используется доп. память
 ```
+
+### functions and methods
+* методы могут быть вызваны на nil receiver'е
+
+### value vs pointer receivers
+
+_**value receiver**_:
+* If the receiver is a **map**, **func** or **chan**
+* If the receiver is a **slice** and the method doesn't reslice or reallocate the slice, don't use a pointer to it.
+* If the receiver is a small array or struct that is naturally a **value type** (for instance, something like the time.Time type), with no mutable fields and no pointers, or is just a simple basic type such as int or string, a value receiver makes sense.
+
+_**pointer receiver**_
+* If the receiver is a struct that contains a **sync.Mutex** or similar synchronizing field, the receiver must be a pointer to avoid copying.
+
+**Note:** A value receiver can reduce the amount of garbage that can be generated; if a value is passed to a value method, an on-stack copy can be used instead of allocating on the heap. (The compiler tries to be smart about avoiding this allocation, but it can't always succeed.) Don't choose a value receiver type for this reason without profiling first.
