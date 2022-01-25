@@ -73,3 +73,26 @@ const (
     FlagMulticast            // supports multicast access capability
 )
 ```
+
+### data structures
+**array** - value, каждый раз копируется, **slice** - каждый раз передается по ссылке
+
+```go
+var a, b []string
+fmt.Println(a == b) // invalid operation: slice can only be compared to nil
+```
+
+**map:**
+```go
+var ages map[string]int
+fmt.Println(ages == nil)    // "true"
+fmt.Println(len(ages) == 0) // "true"
+fmt.Println(ages["alice"])  // "0"
+ages["alice"] = 21          // panic
+```
+
+**set**:
+```go
+var s0 map[string]bool // используется по 1 лишнему биту
+var s1 map[string]struct{} // не используется доп. память
+```
