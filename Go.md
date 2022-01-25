@@ -112,7 +112,7 @@ _**pointer receiver**_
 
 **Note:** A value receiver can reduce the amount of garbage that can be generated; if a value is passed to a value method, an on-stack copy can be used instead of allocating on the heap. (The compiler tries to be smart about avoiding this allocation, but it can't always succeed.) Don't choose a value receiver type for this reason without profiling first.
 
-### interfaces
+### Encapsulation
 
 An example of private struct with public methods:
 ```go
