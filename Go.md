@@ -138,3 +138,5 @@ func main() {
     foobar.NewFoo().Bar()
 }
 ```
+
+**Note:** When memory is allocated to store a value, either through a declaration or a call of make or new, and no explicit initialization is provided, the memory is given a default initialization. Each element of such a value is set to the zero value for its type: false for booleans, 0 for integers, 0.0 for floats, "" for strings, and nil for pointers, functions, interfaces, slices, channels, and maps.
