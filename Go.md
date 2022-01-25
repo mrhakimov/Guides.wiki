@@ -140,3 +140,23 @@ func main() {
 ```
 
 **Note:** When memory is allocated to store a value, either through a declaration or a call of make or new, and no explicit initialization is provided, the memory is given a default initialization. Each element of such a value is set to the zero value for its type: false for booleans, 0 for integers, 0.0 for floats, "" for strings, and nil for pointers, functions, interfaces, slices, channels, and maps.
+
+### interfaces
+```go
+var buf *bytes.Buffer
+if debug {
+    buf = new(bytes.Buffer) // enable collection of output
+}
+f(buf) // NOTE: subtly incorrect!
+
+// If out is non-nil, output will be written to it.
+func f(out io.Writer) {
+    // ...do something...
+    if out != nil {
+        out.Write([]byte("done!\n"))
+    }
+}
+```
+
+out никогда не будет равен nil в данном примере, но если сделать тип buf - `io.Writer`, то все будет работать как задумано.
+Чтобы проверка на nil работала корректно, надо чтобы и type descriptor'ы совпадали.
