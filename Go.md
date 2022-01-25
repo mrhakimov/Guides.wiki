@@ -160,3 +160,21 @@ func f(out io.Writer) {
 
 out никогда не будет равен nil в данном примере, но если сделать тип buf - `io.Writer`, то все будет работать как задумано.
 Чтобы проверка на nil работала корректно, надо чтобы и type descriptor'ы совпадали.
+
+```go
+func Foo() error {
+    var err *os.PathError = nil
+    // …
+    return err
+}
+
+func main() {
+    err := Foo()
+    fmt.Println(err)        // <nil>
+    fmt.Println(err == nil) // false
+}
+```
+
+**Note:** An interface value is equal to nil only if both its value and dynamic type are nil. In the example above, Foo() returns [nil, *os.PathError] and we compare it with [nil, nil].
+
+You can think of the interface value nil as typed, and nil without type doesn’t equal nil with type. If we convert nil to the correct type, the values are indeed equal.
