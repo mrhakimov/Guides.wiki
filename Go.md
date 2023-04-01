@@ -55,6 +55,12 @@ io.Copy(buf, os.Stdin)
 
 would copy standard input into a copy of buf, not into buf itself. This is almost never the desired behavior.
 
+### Почему в Go используются квадратные скобки для типов слайсов?
+Чтобы без знания типов парсить такие выражения, без знания типов вот такое нельзя распарсить, например:
+```cpp
+a, b = w < x, y > (z)
+```
+
 ### Questiones?
 1. Почему `map` ключевое слово, а `bool` - нет? Как, в целом, выбираются ключевые слова?
 
