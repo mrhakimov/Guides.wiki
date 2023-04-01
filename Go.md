@@ -43,6 +43,18 @@ var a, b *int
 
 В Go нет типа float, есть только float32 или float64, потому что разработчик должен заботиться о precision. А вот int есть.
 
+### Различия методов T и *T
+As the [Go specification](https://go.dev/ref/spec#Types) says, the method set of a type T consists of all methods with receiver type T, while that of the corresponding pointer type *T consists of all methods with receiver *T or T. That means the method set of *T includes that of T, but not the reverse.
+
+Even in cases where the compiler could take the address of a value to pass to the method, if the method modifies the value the changes will be lost in the caller. As an example, if the Write method of [bytes.Buffer](https://go.dev/pkg/bytes/#Buffer) used a value receiver rather than a pointer, this code:
+
+```go
+var buf bytes.Buffer
+io.Copy(buf, os.Stdin)
+```
+
+would copy standard input into a copy of buf, not into buf itself. This is almost never the desired behavior.
+
 ### Questiones?
 1. Почему `map` ключевое слово, а `bool` - нет? Как, в целом, выбираются ключевые слова?
 
