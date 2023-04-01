@@ -1,4 +1,49 @@
-## Questiones?
+## Лекция 1
+
+В Go сделано так, что каждый файл компилируется независимо от других файлов.
+
+В Go стараются сделать сборщик мусора без пауз.
+
+В Go нет рекурсивных структур, то есть нельзя создать структуру типа:
+```go
+type Node struct {
+	left  Node
+	right Node
+}
+```
+
+зато можно сделать вот так:
+```go
+type Node struct {
+	left  *Node
+	right *Node
+}
+```
+
+суть в том, что с просто структурой, а не указателем, компилятор не может посчитать размер структуры.
+
+### Quotes
+
+"Do not communicate by sharing memory. Instead, share memory by communicating."
+
+"Semicolons are for parsers, not for people."
+
+### Почему тип указывается в конце, а не в начале?
+In C, the declaration
+
+```c
+int* a, b;
+```
+
+declares a to be a pointer but not b; in Go
+
+```go
+var a, b *int
+```
+
+В Go нет типа float, есть только float32 или float64, потому что разработчик должен заботиться о precision. А вот int есть.
+
+### Questiones?
 1. Почему `map` ключевое слово, а `bool` - нет? Как, в целом, выбираются ключевые слова?
 
 ### escape analysis
