@@ -20,7 +20,7 @@ type Node struct {
 }
 ```
 
-суть в том, что с просто структурой, а не указателем, компилятор не может посчитать размер структуры.
+суть в том, что с просто структурой, а не указателем, компилятор не может посчитать размер структуры. А размер любого указателя всегда понятен и константен.
 
 ### Quotes
 
@@ -85,13 +85,20 @@ fmt.Println(p == q) // "false"
 p := new(struct{})
 q := new(struct{})
 fmt.Println(p == q) // "true" or "false", depending on implementation
+
+a := [1_000_000_000]struct{}{}
+fmt.Println(unsafe.Sizeof(a)) // 0
 ```
+
+https://habr.com/ru/companies/oleg-bunin/articles/676332/
 
 ### type
 Создается новый тип, будут нужны явные касты (!= алиас)
 ```go
 type Celsius float64
 ```
+
+В Go методы для типа можно создавать только в том пакете, где находится этот тип. В других местах нельзя.
 
 ### packages
 `%v` вызывает метод `String()`, который можно переопределять.
@@ -148,6 +155,7 @@ fmt.Println(a == b) // invalid operation: slice can only be compared to nil
 ```
 
 **map:**
+В Go обращение по ключу в nil-мапе вернет нулевое значение, а set - панику.
 ```go
 var ages map[string]int
 fmt.Println(ages == nil)    // "true"
@@ -163,6 +171,21 @@ var s1 map[string]struct{} // не используется доп. память
 ```
 
 ### functions and methods
+Пример **рекурсивной** анонимной функции
+```go
+var visit func(n *Node)
+    visit = func(n *Node) {
+        fmt.Fprintln(w, n.V)
+        if n.L != nil {
+            visit(n.L)
+        }
+        if n.R != nil {
+            visit(n.R)
+        }
+    }
+
+    visit(root)
+```
 * методы могут быть вызваны на nil receiver'е
 
 ### value vs pointer receivers
@@ -294,6 +317,8 @@ func c() (i int) {
 
 fmt.Println(c()) // 2
 ```
+
+В Go ошибки, которые не являются ошибками, как таковыми, называются **сентинелами**. Пример сентинела - EOF.
 
 ### recover
 ```go
