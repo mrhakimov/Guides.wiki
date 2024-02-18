@@ -64,6 +64,8 @@ a, b = w < x, y > (z)
 ### Questiones?
 1. Почему `map` ключевое слово, а `bool` - нет? Как, в целом, выбираются ключевые слова?
 
+Компилятор может переместить переменную со стека на кучу и с кучи на стек.
+
 ### escape analysis
 ```go
 var p = f()
@@ -84,9 +86,6 @@ p := new(struct{})
 q := new(struct{})
 fmt.Println(p == q) // "true" or "false", depending on implementation
 ```
-
-### Стек и куча
-Компилятор может переместить переменную со стека на кучу и с кучи на стек.
 
 ### type
 Создается новый тип, будут нужны явные касты (!= алиас)
@@ -244,6 +243,16 @@ func main() {
 **Note:** An interface value is equal to nil only if both its value and dynamic type are nil. In the example above, Foo() returns [nil, *os.PathError] and we compare it with [nil, nil].
 
 You can think of the interface value nil as typed, and nil without type doesn’t equal nil with type. If we convert nil to the correct type, the values are indeed equal.
+
+### Type assertion
+Во втором случае возникает ошибка, потому что `nil` не реализует интерфейс `io.Writer`.
+```go
+var w io.Writer
+var rw io.ReadWriter
+
+w = rw // io.ReadWriter is assignable to io.Writer
+w = rw.(io.Writer) // fails only if rw == nil
+```
 
 ### type switch
 ```go
