@@ -377,3 +377,13 @@ go func() { // Squarer
     close(squares)
 }()
 ```
+
+Абсолютно такого же поведения можно добиться используя range (он внутри как раз итерируется до тех пор, пока канал не закрыт):
+```go
+go func() { // Squarer
+    for x := range naturals {
+        squares <- x * x
+    }
+    close(squares)
+}()
+```
