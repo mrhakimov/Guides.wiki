@@ -413,3 +413,24 @@ ticker.Stop()
 done <- struct{}{}
 log.Println("Done")
 ```
+
+В буферизованные каналы можно читать и писать из одной горутины, а в небуферизованных это вызовет дэдлок:
+```go
+func main() {
+	ch := make(chan struct{}, 20)
+
+	wg := sync.WaitGroup{}
+	for i := 0; i < 40; i++ {
+		i := i
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			ch <- struct{}{}
+			defer func() { <-ch }()
+			fmt.Println(i)
+			time.Sleep(100*time.Second)
+		}()
+	}
+	wg.Wait()
+}
+```
