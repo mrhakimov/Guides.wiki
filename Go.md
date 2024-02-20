@@ -387,3 +387,29 @@ go func() { // Squarer
     close(squares)
 }()
 ```
+
+### time.Tick & time.Ticker
+time.Tick используется только в тех случаях, когда нужен бесконечный тикер. time.Tick это оболочка над time.Ticker, которая предоставляет только доступ в канал:
+
+`While Tick is useful for clients that have no need to shut down the Ticker, be aware that without a way to shut it down the underlying Ticker cannot be recovered by the garbage collector; it "leaks".`
+
+Когда у time.Ticker вызывается Stop, он не закрывает канал тикера, поэтому нужно отдельно об этом позаботиться. Короче, может быть проблема, если где-то в коде используется for на ticker.C.
+```go
+ticker := time.NewTicker(1 * time.Second)
+done := make(chan struct{})
+go func() {
+    for {
+        select {
+        case <-done:
+            return
+        case <-ticker.C:
+            log.Println("Hey!")
+        }
+    }
+}()
+
+time.Sleep(5 * time.Second)
+ticker.Stop()
+done <- struct{}{}
+log.Println("Done")
+```
