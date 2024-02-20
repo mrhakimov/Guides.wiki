@@ -443,3 +443,15 @@ package fmt
 
 var IsSpace = isSpace
 ```
+
+В тестах мы должны всегда дожидаться исполнения горутин, которые используют t *testing.T, иначе будет паника:
+```go
+func TestGo(t *testing.T) {
+    go func() {
+        for {
+            time.Sleep(time.Second)
+            t.Logf("tick") // This will panic
+        }
+    }()
+}
+```
