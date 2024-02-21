@@ -456,5 +456,43 @@ func TestGo(t *testing.T) {
 }
 ```
 
+### Синхронизация с общей памятью
+Data race - это когда несколько горутин работают с одной переменной и хотя бы одна из них пишет в нее.
+<img width="647" alt="image" src="https://github.com/mrhakimov/Guides/assets/29480849/08dba966-8fe5-49f7-81a5-09ebcb72164e">
+
+Про второе - можно создать очередь из запросов на чтения и записи, и в отдельной горутине эту очередь разгребывать.
+
+### sync.Cond
+Реализация sync.Once через sync.Cond:
+```go
+type Once struct {
+    done, running bool
+    mu            sync.Mutex
+    cond          *sync.Cond
+}
+
+func (once *Once) Do(f func()) {
+    once.mu.Lock()
+    defer once.mu.Unlock()
+    if once.done {
+        return
+    }
+    if once.running {
+        once.cond.Wait() // releases and acquires mutex
+        return
+    }
+
+    once.running = true
+    once.mu.Unlock()
+    f()
+    once.mu.Lock()
+    once.done = true
+    once.cond.Broadcast()
+}
+```
+
+### singleflight
+В x/sync есть пакет singleflight, который позволяет дедублицировать вызовы, это как sync.Once, только дедубликация не в том смысле, что один раз на весь лайфтайм программы, а один раз на все запросы с одинаковым ключом.
+
 ### context
 Контекст можно кэнселить много раз, но все следующие отмены после первого не будут иметь никакого эффекта.
