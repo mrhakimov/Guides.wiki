@@ -529,3 +529,8 @@ from your app. Sometimes shaving off a ms may or not
 may not matter.
 * Always run benchmarks.
 * Check against the latest Go version. 
+
+ABI:
+The ABI defines how function arguments are passed, how return values are returned, and how data is laid out in memory. It also specifies how to handle data types, such as integers, floating-point numbers, and structures. The ABI is important for interoperability between different programming languages and platforms. It allows programs written in different languages to call each other's functions and exchange data in a standardized way.
+
+ABI важен, когда нужны ассемблерные вставки в коды (например, чтобы пользоваться супер-новыми и модными инструкциями процессора и когда важна скорость), чтобы понимать как передавать аргументы в функции (через стек или регистры) и т.д..
