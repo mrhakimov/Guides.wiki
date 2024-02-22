@@ -496,3 +496,29 @@ func (once *Once) Do(f func()) {
 
 ### context
 Контекст можно кэнселить много раз, но все следующие отмены после первого не будут иметь никакого эффекта.
+
+### Runtime
+Хорошая презентация про Вound Check Elimination (про то, как помогать компилятору убирать дополнительные проверки на то, что индекс лежит в пределах массива):
+https://s3.amazonaws.com/bizzabo.file.upload/xJlvEwYBR1S19rJ8OZWl_A%20De%20Sarker%20-%20Common%20Patterns%20for%20Bounds%20Check%20Elimination.pdf
+
+Пример BCE, в первом примере 4 проверки на выход за границы, во втором - одна в самом начале:
+```go
+func bce(b []byte, v uint32)
+{
+b[0] = byte(v >> 24)
+b[1] = byte(v >> 16)
+b[2] = byte(v >> 8)
+b[3] = byte(v)
+}
+```
+
+```go
+func bce(b []byte, v uint32)
+{
+_ = b[3]
+b[0] = byte(v >> 24)
+b[1] = byte(v >> 16)
+b[2] = byte(v >> 8)
+b[3] = byte(v)
+}
+```
