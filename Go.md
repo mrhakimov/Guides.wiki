@@ -522,3 +522,10 @@ b[2] = byte(v >> 8)
 b[3] = byte(v)
 }
 ```
+
+Общие правила:
+* Use it ONLY to squeeze the last drop of performance
+from your app. Sometimes shaving off a ms may or not
+may not matter.
+* Always run benchmarks.
+* Check against the latest Go version. 
