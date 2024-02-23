@@ -493,6 +493,13 @@ func (once *Once) Do(f func()) {
 ### context
 Контекст можно кэнселить много раз, но все следующие отмены после первого не будут иметь никакого эффекта.
 
+## http
+It is possible to not read the HTTP response body in Go. However, it is important to note that even if you do not need the response body, you should still read and discard it to ensure that the underlying network connection is properly closed and resources are freed up.
+
+If you do not read the response body, the connection may remain open and unavailable for reuse, leading to resource waste and potential issues with scalability. Additionally, some HTTP servers may interpret the lack of a response body read as a slow client and terminate the connection prematurely.
+
+To avoid these issues, it is recommended to always read and discard the response body, even if you do not need its contents. You can do this by calling `io.Copy(io.Discard, resp.Body)` or by simply calling `resp.Body.Close()` if you do not need to access the response body at all.
+
 ## Runtime
 ### Compiler
 Хорошая презентация про **Вound Check Elimination** (про то, как помогать компилятору убирать дополнительные проверки на то, что индекс лежит в пределах массива):
