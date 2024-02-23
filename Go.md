@@ -554,6 +554,51 @@ ABI важен, когда нужны ассемблерные вставки в
 ## sql
 init вызывается, когда импортируется пакет. То есть можно импортить пакет, ничего из него не использовать, а init все равно выполнится.
 
+Так, например, работает Open из database/sql - он регистрирует какое-то имя по импорту нужного пакета без его использование (только вызов init() нужен), которое потом можно использовать в Open. У Open есть два существенных минуса - он использует init(), чтобы глобально в Go зарегистрировать имя драйвера, он использует DSN (строку с конфигом подключения к БД), который очень негибкий.
+
+В Go 1.10 появился OpenDB, который принимает тип Connector - лучше использовать его, где это возможно.
+
+<img width="563" alt="image" src="https://github.com/mrhakimov/Guides/assets/29480849/e9de713d-53cf-4cd8-81bb-c13ed13414ab">
+
+У Rows обязательно вызывать Close, иначе коннект не вернется в пул. И обязательно проверить rows.Err() в конце, чтобы убедиться, что мы смогли прочитать все-все записи, которые нам вернули.
+
+У Exec запросов возвращаемый тип - это Result, у которого два метода LastInsertId и RowsAffected, оба driver-specific. Если LastInsertId не поддерживается, можно самому делать select for update (в конце запроса дописать `RETURNING ...`).
+
+### Именованные аргументы и Nulls
+```go
+func Insert(ctx context.Context, db *sql.DB, name interface{}) {
+    _, err := db.ExecContext(
+        ctx,
+        "INSERT INTO users(name) VALUES(@name)",
+        sql.Named("name", name),
+    )
+    if err != nil {
+        log.Fatal(err)
+    }
+}
+
+...
+
+Insert(ctx, db, nil)
+Insert(ctx, db, sql.NullString{})
+
+Insert(ctx, db, "The Shrike")
+Insert(ctx, db, sql.NullString{String: "The Shrike", Valid: true})
+
+...
+
+var s sql.NullString
+if err := rows.Scan(&s); err != nil {
+    log.Fatal(err)
+}
+
+if s.Valid {
+    //
+} else {
+    //
+}
+```
+
 Connection pool, connection и транзакции все поддерживают одинаковый набор методов (PingContext, QueryContext, ...), что позволяет создавать удобные маленькие интерфейсы с нужными методами и работать со всем тремя одинаково - в одном коде.
 
 1 транзакция = 1 коннекшн из пула
