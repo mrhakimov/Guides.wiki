@@ -623,3 +623,54 @@ Rollback у транзакции можно вызывать всегда - ес
 * **github.com/DATA-DOG/go-sqlmock** - мок базы
 
 * **github.com/ClickHouse/clickhouse-go** - в кликхаусе нет поддержки транзакций, при этом он не любит мелкие инсерт-запросы, а хочет батчами инсертить много и редко, поэтому ребята сделали батчинг вместо транзакций (BeginTx создает пустой батч, PrepareContext и ExecContext добавляют в батч данные, Commit - отправляет запрос в кликхаус).
+
+## Generics
+* Type parameters for functions and types
+* Type sets
+* Type inference
+
+Список параметров типа: [P, Q aConstraint, R anotherConstraint]. Принята конвенция, что они должны начинаться с большой буквы.
+
+constraint = interface, но при этом type argument может быть любым типом, реализующий этот интерфейс. Скоуп type parameter от [ и до конца функции.
+
+пример:
+```go
+func Sort[Elem interface{ Less(y Elem) bool }](list []Elem)
+```
+
+После вызова Sort происходит три этапа:
+* подстановка (Elem заменяется на конкретный тип);
+* верификация (проверка, что констрейнты выполняются);
+* инстанциация (создание/кодогенерация нужных функций с нужными типами)
+
+`Sort([]int{1, 2, 3})` просто так не заведется, потому что int - не интерфейс. Можем сделать:
+```go
+type myInt int
+
+func (x myInt) Less(y myInt) bool { return x < y }
+```
+
+но это очень неудобно. Про решение будет позже.
+
+```go
+# generic interface
+type Lesser[T any] interface{
+  Less(y T) bool
+}
+
+# generic type
+type Tree[T any] struct {
+    left, right *Tree[T]
+    data T
+}
+
+func (t *Tree[T]) Lookup(x T) *Tree[T] # methods can't be generic
+
+# generic function
+func min[T constraints.Ordered](x, y T) T {
+    if x < y {
+        return x
+    }
+    return y
+}
+```
