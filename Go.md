@@ -1,8 +1,8 @@
-В Go сделано так, что каждый файл компилируется независимо от других файлов.
+## Basics
+* В Go сделано так, что каждый файл компилируется независимо от других файлов.
+* В Go стараются сделать сборщик мусора без пауз.
+* В Go нет рекурсивных структур, то есть нельзя создать структуру типа:
 
-В Go стараются сделать сборщик мусора без пауз.
-
-В Go нет рекурсивных структур, то есть нельзя создать структуру типа:
 ```go
 type Node struct {
 	left  Node
@@ -20,13 +20,13 @@ type Node struct {
 
 суть в том, что с просто структурой, а не указателем, компилятор не может посчитать размер структуры. А размер любого указателя всегда понятен и константен.
 
-### Quotes
+#### Quotes
 
 "Do not communicate by sharing memory. Instead, share memory by communicating."
 
 "Semicolons are for parsers, not for people."
 
-### Почему тип указывается в конце, а не в начале?
+#### Почему тип указывается в конце, а не в начале?
 In C, the declaration
 
 ```c
@@ -41,7 +41,7 @@ var a, b *int
 
 В Go нет типа float, есть только float32 или float64, потому что разработчик должен заботиться о precision. А вот int есть.
 
-### Различия методов T и *T
+#### Различия методов T и *T
 As the [Go specification](https://go.dev/ref/spec#Types) says, the method set of a type T consists of all methods with receiver type T, while that of the corresponding pointer type *T consists of all methods with receiver *T or T. That means the method set of *T includes that of T, but not the reverse.
 
 Even in cases where the compiler could take the address of a value to pass to the method, if the method modifies the value the changes will be lost in the caller. As an example, if the Write method of [bytes.Buffer](https://go.dev/pkg/bytes/#Buffer) used a value receiver rather than a pointer, this code:
@@ -53,18 +53,14 @@ io.Copy(buf, os.Stdin)
 
 would copy standard input into a copy of buf, not into buf itself. This is almost never the desired behavior.
 
-### Почему в Go используются квадратные скобки для типов слайсов?
+#### Почему в Go используются квадратные скобки для типов слайсов?
 Чтобы без знания типов парсить такие выражения, без знания типов вот такое нельзя распарсить, например:
 ```cpp
 a, b = w < x, y > (z)
 ```
 
-### Questiones?
-1. Почему `map` ключевое слово, а `bool` - нет? Как, в целом, выбираются ключевые слова?
-
-Компилятор может переместить переменную со стека на кучу и с кучи на стек.
-
 ### escape analysis
+Компилятор может переместить переменную со стека на кучу и с кучи на стек.
 ```go
 var p = f()
 
@@ -388,7 +384,7 @@ go func() { // Squarer
 }()
 ```
 
-### time.Tick & time.Ticker
+#### time.Tick & time.Ticker
 time.Tick используется только в тех случаях, когда нужен бесконечный тикер. time.Tick это оболочка над time.Ticker, которая предоставляет только доступ в канал:
 
 `While Tick is useful for clients that have no need to shut down the Ticker, be aware that without a way to shut it down the underlying Ticker cannot be recovered by the garbage collector; it "leaks".`
@@ -435,7 +431,7 @@ func main() {
 }
 ```
 
-### Тестирование
+## Тестирование
 Так как если название файла заканчивается на _test, то такой файл будет компилироваться только вместе с тестами, и тем более он может иметь доступ, если название пакета то же (а не на _test заканчивается), можно какие-то приватные поля делать публичными для external тестов, пользуясь таким хаком:
 ```go
 // export_test.go
@@ -456,7 +452,7 @@ func TestGo(t *testing.T) {
 }
 ```
 
-### Синхронизация с общей памятью
+## Синхронизация с общей памятью
 Data race - это когда несколько горутин работают с одной переменной и хотя бы одна из них пишет в нее.
 <img width="647" alt="image" src="https://github.com/mrhakimov/Guides/assets/29480849/08dba966-8fe5-49f7-81a5-09ebcb72164e">
 
@@ -499,7 +495,7 @@ func (once *Once) Do(f func()) {
 
 ## Runtime
 ### Compiler
-Хорошая презентация про Вound Check Elimination (про то, как помогать компилятору убирать дополнительные проверки на то, что индекс лежит в пределах массива):
+Хорошая презентация про **Вound Check Elimination** (про то, как помогать компилятору убирать дополнительные проверки на то, что индекс лежит в пределах массива):
 https://s3.amazonaws.com/bizzabo.file.upload/xJlvEwYBR1S19rJ8OZWl_A%20De%20Sarker%20-%20Common%20Patterns%20for%20Bounds%20Check%20Elimination.pdf
 
 Пример BCE, в первом примере 4 проверки на выход за границы, во втором - одна в самом начале:
@@ -531,7 +527,7 @@ may not matter.
 * Always run benchmarks.
 * Check against the latest Go version. 
 
-ABI:
+**ABI**:
 The ABI defines how function arguments are passed, how return values are returned, and how data is laid out in memory. It also specifies how to handle data types, such as integers, floating-point numbers, and structures. The ABI is important for interoperability between different programming languages and platforms. It allows programs written in different languages to call each other's functions and exchange data in a standardized way.
 
 ABI важен, когда нужны ассемблерные вставки в коды (например, чтобы пользоваться супер-новыми и модными инструкциями процессора и когда важна скорость), чтобы понимать как передавать аргументы в функции (через стек или регистры) и т.д..
@@ -555,9 +551,9 @@ ABI важен, когда нужны ассемблерные вставки в
 ## sql
 init вызывается, когда импортируется пакет. То есть можно импортить пакет, ничего из него не использовать, а init все равно выполнится.
 
-Так, например, работает Open из database/sql - он регистрирует какое-то имя по импорту нужного пакета без его использование (только вызов init() нужен), которое потом можно использовать в Open. У Open есть два существенных минуса - он использует init(), чтобы глобально в Go зарегистрировать имя драйвера, он использует DSN (строку с конфигом подключения к БД), который очень негибкий.
+Так, например, работает Open из database/sql - он регистрирует какое-то имя по импорту нужного пакета без его использования (только вызов init() нужен), которое потом можно использовать в Open.
 
-В Go 1.10 появился OpenDB, который принимает тип Connector - лучше использовать его, где это возможно.
+В Go 1.10 появился OpenDB, который принимает тип Connector - лучше использовать его, где это возможно. У Open есть два существенных минуса - он использует init(), чтобы глобально в Go зарегистрировать имя драйвера, он использует DSN (строку с конфигом подключения к БД), который очень негибкий.
 
 <img width="563" alt="image" src="https://github.com/mrhakimov/Guides/assets/29480849/e9de713d-53cf-4cd8-81bb-c13ed13414ab">
 
@@ -611,7 +607,7 @@ Rollback у транзакции можно вызывать всегда - ес
 
 ### Prepared statements
 Плюсы: 
-1) решает проблемы sql-инъекций;
+1) решает проблемы sql-инъекций (параметры становятся не частью запроса, они просто статичные данные и передаются в базу отдельно);
 2) производительность (есть заранее распаршенный запрос и готовый план исполнения запроса, остается только подставить аргументы; по сети передается меньше данных - вместо всего запроса передается токен prepared statement'а)
 
 Минусы: 
@@ -620,10 +616,10 @@ Rollback у транзакции можно вызывать всегда - ес
 3) не совместимы с некоторыми режимами работы пулеров коннектов (prepared statement создается на коннект, поэтому если коннекты часто меняются - это все становится бессмысленным); stmt.QueryContext может внутри каждый раз регистрировать prepared statement для каждого нового коннекта из пула, на котором он исполняется, если он раньше не был зарегистрирован, что плохо сказывается на производительности.
 
 ### Удобства и расширения
-github.com/jmoiron/sqlx - есть два жирных плюса - поддерживает именованные аргументы даже в тех базах, где они не поддерживаются (PostgreSQL),  есть поддержка StructScan. Понятно, что обоих плюсов есть оверхед и не надо использовать их, если latency критичен.
+* **github.com/jmoiron/sqlx** - есть два жирных плюса - поддерживает именованные аргументы даже в тех базах, где они не поддерживаются (PostgreSQL),  есть поддержка StructScan. Понятно, что обоих плюсов есть оверхед и не надо использовать их, если latency критичен.
 
-golang.yandex/hasql - удобная работа с многохостовыми кластерами
+* **golang.yandex/hasql** - удобная работа с многохостовыми кластерами
 
-github.com/DATA-DOG/go-sqlmock - мок базы
+* **github.com/DATA-DOG/go-sqlmock** - мок базы
 
-github.com/ClickHouse/clickhouse-go - в кликхаусе нет поддержки транзакций, при этом он не любит мелкие инсерт-запросы, а хочет батчами инсертить много и редко, поэтому ребята сделали батчинг вместо транзакций (BeginTx создает пустой батч, PrepareContext и ExecContext добавляют в батч данные, Commit - отправляет запрос в кликхаус).
+* **github.com/ClickHouse/clickhouse-go** - в кликхаусе нет поддержки транзакций, при этом он не любит мелкие инсерт-запросы, а хочет батчами инсертить много и редко, поэтому ребята сделали батчинг вместо транзакций (BeginTx создает пустой батч, PrepareContext и ExecContext добавляют в батч данные, Commit - отправляет запрос в кликхаус).
