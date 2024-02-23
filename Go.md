@@ -500,6 +500,8 @@ If you do not read the response body, the connection may remain open and unavail
 
 To avoid these issues, it is recommended to always read and discard the response body, even if you do not need its contents. You can do this by calling `io.Copy(io.Discard, resp.Body)` or by simply calling `resp.Body.Close()` if you do not need to access the response body at all.
 
+Calling `response.Body.Close()` before reading the response body will indeed cause the connection to be closed prematurely, potentially resulting in wasted resources and possibly preventing the connection from being reused for future requests. According to the documentation and best practices, the `http.Response.Body` should be closed after consuming its contents, even if those contents are ignored. 
+
 ## Runtime
 ### Compiler
 Хорошая презентация про **Вound Check Elimination** (про то, как помогать компилятору убирать дополнительные проверки на то, что индекс лежит в пределах массива):
