@@ -674,3 +674,76 @@ func min[T constraints.Ordered](x, y T) T {
     return y
 }
 ```
+
+### type sets
+При добавлении дженериков, появилось такое понятие как type set - по сути расширение интерфейсов:
+```go
+type Ordered interface {
+    Integer | Float | ~string
+}
+```
+
+~T означает underlying тип T. То есть у нас мог быть `type myInt int` и для него underlying это int, эта штука как раз гарантирует, что и для myInt все будет работать, а не только для int.
+
+Все три ниже эквивалентны:
+```go
+[S interface{~[]E}, E interface{}] -> [S ~[]E, E interface{}] -> [S ~[]E, E any]
+```
+
+### type inference
+Рассмотрим пример:
+```go
+type Point []uint32
+
+func (p Point) String() string { return "" }
+
+func ScaleAndPrint(p Point) {
+    r := Scale(p, 2)
+    fmt.Println(r.String())
+}
+```
+
+попробуем сделать его generic:
+```go
+func Scale[E constraints.Integer](s []E, c E) []E {
+    r := make([]E, len(s))
+    for i, v := range s {
+        r[i] = v * c
+    }
+    return r
+}
+```
+
+получим ошибку `Compiler error: (type []uint32 has no field or method String)`. Правильный вариант:
+```go
+func Scale[S ~[]E, E constraints.Integer](s S, c E) S
+// vs
+func Scale[E constraints.Integer](s []E, c E) []E
+```
+
+Есть argument type inference и constraint type inference.
+
+В примере выше из-за первого мы понимаем, что `p is Point => S is Point`, а про 2 можем только сказать, что он `numeric`, потому что это действительно нетипизированная константа.
+
+Соответственно, E мы понимаем уже когда делается constraint type inference, где из типа S выводится E.
+
+Рассмотрим еще один пример:
+```go
+func invalid[Tx, Ty Ordered](x Tx, y Ty) Tx {
+  ...
+  if x < y { ...// INVALID
+  ...
+}
+```
+
+"<" requires that both operands have the same type
+
+Такое тоже можно делать:
+```go
+func f[T any, PT interface{*T}](p PT)
+```
+
+### when to use generics
+* improved static type safety
+* more efficient memory use
+* (significantly) better performance
